@@ -1,0 +1,12 @@
+apiVersion: v1
+data:
+  init.sql: |2
+
+    CREATE TABLE IF NOT EXISTS mensagens (
+        id SERIAL PRIMARY KEY,
+        texto TEXT NOT NULL
+    );
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: banco

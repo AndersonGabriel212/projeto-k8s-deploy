@@ -1,0 +1,5 @@
+
+CREATE TABLE IF NOT EXISTS mensagens (
+    id SERIAL PRIMARY KEY,
+    texto TEXT NOT NULL
+);

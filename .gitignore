@@ -1,0 +1,13 @@
+# Credenciais do Kubernetes
+backend/secret.yaml
+database/secret.yaml
+
+# Dependências
+node_modules/
+frontend/dist/
+
+# Arquivos temporários
+__pycache__/
+*.pyc
+.env
+.env.*

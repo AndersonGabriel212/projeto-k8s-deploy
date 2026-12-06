@@ -496,6 +496,3 @@ https://github.com/AndersonGabriel212/projeto-k8s-deploy
 - https://hub.docker.com/r/anderson19995/frontend-react
 - https://hub.docker.com/r/anderson19995/backend-flask
 
----
-
-**Projeto desenvolvido para a atividade prática de Gerenciamento de Redes — IFPB.**

@@ -329,6 +329,33 @@ anderson19995/frontend-react:v1
 
 O Deployment está configurado com duas réplicas e disponibiliza a aplicação na porta `80`.
 
+### 12.1. Construir e publicar as imagens Docker
+
+Caso seja necessário reconstruir as imagens da aplicação, execute os comandos a partir da raiz do repositório.
+
+**Construir a imagem do backend:**
+
+```bash
+docker build -t anderson19995/backend-flask:v1 Projeto01/backend
+```
+
+**Construir a imagem do frontend:**
+
+```bash
+docker build -t anderson19995/frontend-react:v1 Projeto01/frontend
+```
+
+**Enviar as imagens para o Docker Hub:**
+
+```bash
+docker push anderson19995/backend-flask:v1
+docker push anderson19995/frontend-react:v1
+```
+
+Para realizar o envio, é necessário estar autenticado no Docker Hub por meio do comando `docker login`.
+
+As imagens publicadas são utilizadas pelos Deployments do Kubernetes nos respectivos namespaces.
+
 ## 13. Configurar o Ingress
 
 Com o frontend e o backend implantados, aplique o arquivo de configuração do Ingress:

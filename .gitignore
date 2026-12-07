@@ -1,6 +1,6 @@
 # Credenciais do Kubernetes
-backend/secret.yaml
-database/secret.yaml
+kubernetes/backend/secret.yaml
+kubernetes/database/secret.yaml
 
 # Dependências
 node_modules/
@@ -11,3 +11,11 @@ __pycache__/
 *.pyc
 .env
 .env.*
+
+# Dependências e arquivos gerados do frontend
+Projeto01/frontend/node_modules/
+Projeto01/frontend/dist/
+
+# Arquivos temporários Python
+Projeto01/**/__pycache__/
+Projeto01/**/*.pyc

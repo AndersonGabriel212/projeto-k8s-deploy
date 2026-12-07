@@ -48,32 +48,27 @@ As imagens utilizadas na implantação estão publicadas no Docker Hub:
 ```text
 projeto-k8s-deploy/
 │
-├── backend/
-│   ├── Dockerfile
-│   ├── app.py
-│   ├── configmap.yaml
-│   ├── deployment.yaml
-│   ├── requirements.txt
-│   └── secret.example.yaml
+├── Projeto01/
+│   ├── backend/
+│   │   ├── app.py
+│   │   ├── Dockerfile
+│   │   └── requirements.txt
+│   │
+│   └── frontend/
+│       ├── Dockerfile
+│       ├── package.json
+│       ├── package-lock.json
+│       ├── src/
+│       └── public/
 │
-├── database/
-│   ├── init-configmap.yaml
-│   ├── init.sql
-│   ├── pvc.yaml
-│   ├── secret.example.yaml
-│   └── statefulset.yaml
+├── kubernetes/
+│   ├── backend/
+│   ├── database/
+│   ├── frontend/
+│   ├── ingress/
+│   └── namespaces.yaml
 │
-├── frontend/
-│   ├── Dockerfile
-│   ├── deployment.yaml
-│   ├── package.json
-│   ├── package-lock.json
-│   └── src/
-│
-├── ingress/
-│   └── ingress.yaml
-│
-├── namespaces.yaml
+├── assets/
 ├── .gitignore
 └── README.md
 ```
@@ -171,7 +166,7 @@ Aguarde o controlador ficar em estado `Running`.
 Aplique o arquivo responsável pela criação dos namespaces:
 
 ```bash
-kubectl apply -f namespaces.yaml
+kubectl apply -f kubernetes/namespaces.yaml
 ```
 
 Confira os namespaces:
@@ -196,13 +191,13 @@ Os arquivos com credenciais reais não são disponibilizados no GitHub. Por isso
 Copie o arquivo de exemplo:
 
 ```bash
-cp database/secret.example.yaml database/secret.yaml
+cp kubernetes/database/secret.example.yaml kubernetes/database/secret.yaml
 ```
 
 Abra o arquivo:
 
 ```bash
-nano database/secret.yaml
+nano kubernetes/database/secret.yaml
 ```
 
 Substitua o valor de exemplo da variável `POSTGRES_PASSWORD` por uma senha segura.
@@ -214,13 +209,13 @@ Salve o arquivo.
 Copie o arquivo:
 
 ```bash
-cp backend/secret.example.yaml backend/secret.yaml
+cp kubernetes/backend/secret.example.yaml kubernetes/backend/secret.yaml
 ```
 
 Abra o arquivo:
 
 ```bash
-nano backend/secret.yaml
+nano kubernetes/backend/secret.yaml
 ```
 
 Substitua o valor de `DB_PASSWORD` pela mesma senha configurada no PostgreSQL.
@@ -236,25 +231,25 @@ Os arquivos `secret.yaml` são ignorados pelo Git e não devem ser publicados no
 Primeiro, aplique o Secret:
 
 ```bash
-kubectl apply -f database/secret.yaml
+kubectl apply -f kubernetes/database/secret.yaml
 ```
 
 Crie o armazenamento persistente:
 
 ```bash
-kubectl apply -f database/pvc.yaml
+kubectl apply -f kubernetes/database/pvc.yaml
 ```
 
 Aplique o ConfigMap responsável pela inicialização do banco e criação da tabela:
 
 ```bash
-kubectl apply -f database/init-configmap.yaml
+kubectl apply -f kubernetes/database/init-configmap.yaml
 ```
 
 Implante o PostgreSQL:
 
 ```bash
-kubectl apply -f database/statefulset.yaml
+kubectl apply -f kubernetes/database/statefulset.yaml
 ```
 
 Verifique o Pod:
@@ -276,26 +271,26 @@ O PostgreSQL deverá apresentar:
 
 O banco utiliza a imagem `postgres:16` e disponibiliza o serviço interno na porta `5432`.
 
-O arquivo `database/init.sql` contém o comando responsável pela criação da tabela `mensagens`.
+O arquivo `kubernetes/database/init.sql` contém o comando responsável pela criação da tabela `mensagens`.
 
 ## 11. Implantar o backend Flask
 
 Aplique o ConfigMap do backend:
 
 ```bash
-kubectl apply -f backend/configmap.yaml
+kubectl apply -f kubernetes/backend/configmap.yaml
 ```
 
 Aplique o Secret:
 
 ```bash
-kubectl apply -f backend/secret.yaml
+kubectl apply -f kubernetes/backend/secret.yaml
 ```
 
 Implante o backend:
 
 ```bash
-kubectl apply -f backend/deployment.yaml
+kubectl apply -f kubernetes/backend/deployment.yaml
 ```
 
 Verifique os Pods:
@@ -317,7 +312,7 @@ O Deployment está configurado com duas réplicas e disponibiliza a API na porta
 Aplique o Deployment do frontend:
 
 ```bash
-kubectl apply -f frontend/deployment.yaml
+kubectl apply -f kubernetes/frontend/deployment.yaml
 ```
 
 Verifique os Pods:
@@ -339,7 +334,7 @@ O Deployment está configurado com duas réplicas e disponibiliza a aplicação 
 Com o frontend e o backend implantados, aplique o arquivo de configuração do Ingress:
 
 ```bash
-kubectl apply -f ingress/ingress.yaml
+kubectl apply -f kubernetes/ingress/ingress.yaml
 ```
 
 Verifique a configuração:
